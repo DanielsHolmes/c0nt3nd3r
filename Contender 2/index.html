@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contender Logistics - Portal de Clientes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container" id="appContainer">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <!-- Logo SVG -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 18h16c.55 0 1-.45 1-1V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1zm2-10h12v2H6V8zm0 4h12v4H6v-4z"/>
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 13c0 .55-.45 1-1 1H5c-.55 0-1-.45-1-1V7c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v10z"/>
+          </svg>
+          <span>Contender</span>
+        </div>
+        <button class="btn-toggle-sidebar" id="btnToggleSidebar" title="Colapsar Menú">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/>
+          </svg>
+        </button>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="menu-item active" data-view="overview">
+          <a role="button">
+            <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+            <span>Overview</span>
+          </a>
+        </li>
+        <li class="menu-item" data-view="quotes" id="navQuotes">
+          <a role="button">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zm0-4H7V7h10v2zm0 8H7v-2h10v2z"/></svg>
+            <span>Cotizaciones</span>
+          </a>
+        </li>
+        <li class="menu-item" data-view="bookings" id="navBookings">
+          <a role="button">
+            <svg viewBox="0 0 24 24"><path d="M20 8H4V6h16v2zm-2 9H6v-5h12v5zm2-7H4v8c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8z"/></svg>
+            <span>Reservas</span>
+          </a>
+        </li>
+        <li class="menu-item" data-view="tracking" id="navTracking">
+          <a role="button">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <span>Seguimiento</span>
+          </a>
+        </li>
+        <li class="menu-item" data-view="invoices">
+          <a role="button">
+            <svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+            <span>Facturas</span>
+          </a>
+        </li>
+        <li class="menu-item" data-view="help">
+          <a role="button">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 11.9 12 12.5 12 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+            <span>Ayuda / Soporte</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-avatar">SM</div>
+        <div class="user-info">
+          <span class="user-name">Santiago Moyano</span>
+          <span class="user-role">Cliente Premium</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Layout Viewport -->
+    <main class="main-layout">
+      
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-title-container">
+          <h1 class="header-title" id="pageTitle">Overview</h1>
+          <div class="header-breadcrumbs" id="breadcrumbs">
+            <span>Contender</span> &rsaquo; <span id="breadcrumbCurrent">Overview</span>
+          </div>
+        </div>
+        
+        <div class="header-actions">
+          <button class="btn-icon" id="btnNotifications" title="Notificaciones">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 4.36 6 6.92 6 10v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+            <span class="badge-dot"></span>
+          </button>
+          <button class="btn btn-secondary" onclick="app.switchView('quotes')" style="min-height:38px; padding: 0 14px;">
+            Cotizar Envío +
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Body -->
+      <div class="content-body">
+
+        <!-- 1. OVERVIEW VIEW -->
+        <section class="view-panel active" id="view-overview">
+          <!-- Stat Cards -->
+          <div class="dashboard-grid">
+            <div class="stat-card">
+              <div class="stat-info">
+                <h3>Envíos Activos</h3>
+                <div class="stat-value" id="statActiveShipments">3</div>
+              </div>
+              <div class="stat-icon primary">
+                <svg viewBox="0 0 24 24"><path d="M20 8H4V6h16v2zm-2 9H6v-5h12v5zm2-7H4v8c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8z"/></svg>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-info">
+                <h3>Cotizaciones Guardadas</h3>
+                <div class="stat-value" id="statSavedQuotes">2</div>
+              </div>
+              <div class="stat-icon success">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zm0-4H7V7h10v2zm0 8H7v-2h10v2z"/></svg>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-info">
+                <h3>Facturas Pendientes</h3>
+                <div class="stat-value" id="statPendingInvoices">1</div>
+              </div>
+              <div class="stat-icon warning">
+                <svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column Split -->
+          <div class="dashboard-columns">
+            <!-- Left Side: Recent Activity -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Envíos Recientes</h2>
+                <button class="btn-link" onclick="app.switchView('bookings')">Ver todos</button>
+              </div>
+              <div class="card-body" style="padding: 0;">
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Booking ID</th>
+                        <th>Origen &rarr; Destino</th>
+                        <th>Fecha</th>
+                        <th>Monto</th>
+                        <th>Estado</th>
+                        <th>Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody id="overviewShipmentsTableBody">
+                      <!-- Rendered via JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Fast Actions -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Accesos Rápidos</h2>
+              </div>
+              <div class="card-body">
+                <div class="quick-actions-list">
+                  <button class="btn-action-card" onclick="app.switchView('quotes')">
+                    <div class="action-card-content">
+                      <h4>Nueva Cotización</h4>
+                      <p>Estima costos con datos mínimos</p>
+                    </div>
+                    <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+                  </button>
+                  
+                  <button class="btn-action-card" onclick="app.switchView('tracking')">
+                    <div class="action-card-content">
+                      <h4>Rastrear Envío</h4>
+                      <p>Mapa de ruta y estados del carrier</p>
+                    </div>
+                    <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+                  </button>
+
+                  <button class="btn-action-card" onclick="app.switchView('invoices')">
+                    <div class="action-card-content">
+                      <h4>Ver Facturas</h4>
+                      <p>Revisa estados de cuenta y PDFs</p>
+                    </div>
+                    <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. QUOTES WIZARD VIEW -->
+        <section class="view-panel" id="view-quotes">
+          
+          <div class="card form-container-card">
+            
+            <!-- Horizontal Steps Indicator -->
+            <div class="stepper-header">
+              <div class="step-indicator active" id="step1Indicator">
+                <div class="step-num">1</div>
+                <div class="step-label">Cotizar</div>
+              </div>
+              <div class="step-indicator" id="step2Indicator">
+                <div class="step-num">2</div>
+                <div class="step-label">Resultado</div>
+              </div>
+              <div class="step-indicator" id="step3Indicator">
+                <div class="step-num">3</div>
+                <div class="step-label">Datos Operativos</div>
+              </div>
+              <div class="step-indicator" id="step4Indicator">
+                <div class="step-num">4</div>
+                <div class="step-label">Confirmado</div>
+              </div>
+            </div>
+
+            <div class="card-body">
+              
+              <!-- STEP 1: Simplified Quote Inputs -->
+              <div id="quoteStep1Panel">
+                <form id="formQuoteStep1" onsubmit="app.handleQuoteSubmit(event)">
+                  <div class="form-grid">
+                    
+                    <!-- Origin ZIP -->
+                    <div class="form-group">
+                      <label class="form-label required" for="originZip">Código Postal de Origen</label>
+                      <input type="text" id="originZip" class="form-control" placeholder="Ej: 10001" autocomplete="postal-code" inputmode="numeric" required maxlength="10">
+                    </div>
+
+                    <!-- Origin City (Autocompleted) -->
+                    <div class="form-group">
+                      <label class="form-label" for="originCity">Ciudad de Origen</label>
+                      <input type="text" id="originCity" class="form-control" placeholder="Autocompletado al ingresar ZIP" readonly tabIndex="-1">
+                    </div>
+
+                    <!-- Destination ZIP -->
+                    <div class="form-group">
+                      <label class="form-label required" for="destZip">Código Postal de Destino</label>
+                      <input type="text" id="destZip" class="form-control" placeholder="Ej: 90001" autocomplete="postal-code" inputmode="numeric" required maxlength="10">
+                    </div>
+
+                    <!-- Destination City (Autocompleted) -->
+                    <div class="form-group">
+                      <label class="form-label" for="destCity">Ciudad de Destino</label>
+                      <input type="text" id="destCity" class="form-control" placeholder="Autocompletado al ingresar ZIP" readonly tabIndex="-1">
+                    </div>
+
+                    <!-- Skid Dimensions (L x W x H) -->
+                    <div class="form-group full-width">
+                      <label class="form-label required">Dimensiones del Skid (Largo &times; Ancho &times; Alto)</label>
+                      <div style="display: flex; gap: 10px;">
+                        <div class="input-with-unit" style="flex: 1;">
+                          <input type="number" id="skidLength" class="form-control" placeholder="Largo" min="1" required>
+                          <span class="input-unit">in</span>
+                        </div>
+                        <div class="input-with-unit" style="flex: 1;">
+                          <input type="number" id="skidWidth" class="form-control" placeholder="Ancho" min="1" required>
+                          <span class="input-unit">in</span>
+                        </div>
+                        <div class="input-with-unit" style="flex: 1;">
+                          <input type="number" id="skidHeight" class="form-control" placeholder="Alto" min="1" required>
+                          <span class="input-unit">in</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Cargo Weight -->
+                    <div class="form-group">
+                      <label class="form-label required" for="cargoWeight">Peso Total</label>
+                      <div class="input-with-unit">
+                        <input type="number" id="cargoWeight" class="form-control" placeholder="Peso de la carga" min="1" required>
+                        <span class="input-unit">lbs</span>
+                      </div>
+                    </div>
+
+                    <!-- Pickup Date -->
+                    <div class="form-group">
+                      <label class="form-label required" for="pickupDate">Fecha Solicitada de Carga</label>
+                      <input type="date" id="pickupDate" class="form-control" required>
+                    </div>
+
+                    <!-- Accessorials Checkboxes -->
+                    <div class="checkbox-group">
+                      <div class="checkbox-title">Requerimientos Adicionales (Accessorials)</div>
+                      <div class="checkbox-options">
+                        <label class="checkbox-label">
+                          <input type="checkbox" id="accAppt"> Cita Previa (Appointment)
+                        </label>
+                        <label class="checkbox-label">
+                          <input type="checkbox" id="accTailgate"> Rampa Hidráulica (Tailgate)
+                        </label>
+                        <label class="checkbox-label">
+                          <input type="checkbox" id="accResidential"> Entrega Residencial
+                        </label>
+                        <label class="checkbox-label">
+                          <input type="checkbox" id="accInside"> Entrega Interior (Inside)
+                        </label>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <div class="form-footer-actions">
+                    <button type="button" class="btn btn-secondary" onclick="app.resetQuoteForm()">Limpiar</button>
+                    <button type="submit" class="btn btn-primary">Obtener Cotización</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- STEP 2: Quote Result Panel -->
+              <div id="quoteStep2Panel" style="display: none;">
+                <div class="quote-result-card">
+                  <div class="quote-result-title">Cotización Estimada Obtenida</div>
+                  <div class="quote-price" id="resultPrice">$0.00</div>
+                  <div class="quote-transit" id="resultTransit">Tiempo de tránsito estimado: 3 días</div>
+                  
+                  <div class="alert alert-warning">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    <div>
+                      <strong>Nota Operativa:</strong> Este costo es estimado. Puede ajustarse ligeramente al ingresar las direcciones exactas, los datos de contacto y horarios especiales de carga/descarga en el paso de reserva.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-footer-actions">
+                  <button class="btn btn-secondary" onclick="app.goToQuoteStep(1)">Editar Parámetros</button>
+                  <button class="btn btn-primary" onclick="app.goToQuoteStep(3)">Avanzar a Reserva (Booking)</button>
+                </div>
+              </div>
+
+              <!-- STEP 3: Detailed Booking / Contact Details -->
+              <div id="quoteStep3Panel" style="display: none;">
+                <form id="formDetailedBooking" onsubmit="app.handleBookingSubmit(event)">
+                  
+                  <div class="form-grid">
+                    <div class="form-group full-width" style="margin-bottom: 5px;">
+                      <h3 style="font-size: 1rem; border-bottom: 2px solid var(--border-color); padding-bottom: 4px; color: var(--primary-color);">Información del Shipper (Origen)</h3>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label required" for="shipCompany">Nombre de la Empresa</label>
+                      <input type="text" id="shipCompany" class="form-control" placeholder="Ej: Acme Corp" required>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label required" for="shipAddress">Dirección Completa</label>
+                      <input type="text" id="shipAddress" class="form-control" placeholder="Calle, Número, Oficina/Suite" required>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label required" for="shipContact">Persona de Contacto</label>
+                      <input type="text" id="shipContact" class="form-control" placeholder="Nombre completo" required>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label required" for="shipPhone">Teléfono de Contacto</label>
+                      <input type="tel" id="shipPhone" class="form-control" placeholder="Ej: +1 555-0199" required>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label required" for="shipHours">Horarios de Carga</label>
+                      <select id="shipHours" class="form-control" required>
+                        <option value="08:00 - 17:00">08:00 a 17:00 (Estándar)</option>
+                        <option value="07:00 - 15:00">07:00 a 15:00 (Mañana)</option>
+                        <option value="09:00 - 18:00">09:00 a 18:00 (Tarde)</option>
+                        <option value="24_hours">24 Horas / Abierto continuo</option>
+                      </select>
+                    </div>
+
+                    <!-- Spacing -->
+                    <div class="form-group full-width" style="margin-top: 15px; margin-bottom: 5px;">
+                      <h3 style="font-size: 1rem; border-bottom: 2px solid var(--border-color); padding-bottom: 4px; color: var(--primary-color);">Información del Consignee (Destino)</h3>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label required" for="consCompany">Nombre de la Empresa</label>
+                      <input type="text" id="consCompany" class="form-control" placeholder="Ej: Global Logistics" required>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label required" for="consAddress">Dirección Completa</label>
+                      <input type="text" id="consAddress" class="form-control" placeholder="Calle, Número, Bodega/Muelle" required>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label required" for="consContact">Persona de Contacto</label>
+                      <input type="text" id="consContact" class="form-control" placeholder="Nombre completo" required>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label required" for="consPhone">Teléfono de Contacto</label>
+                      <input type="tel" id="consPhone" class="form-control" placeholder="Ej: +1 555-0288" required>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label required" for="consHours">Horarios de Descarga</label>
+                      <select id="consHours" class="form-control" required>
+                        <option value="08:00 - 17:00">08:00 a 17:00 (Estándar)</option>
+                        <option value="07:00 - 15:00">07:00 a 15:00 (Mañana)</option>
+                        <option value="09:00 - 18:00">09:00 a 18:00 (Tarde)</option>
+                        <option value="24_hours">24 Horas / Abierto continuo</option>
+                      </select>
+                    </div>
+
+                    <!-- Spacing -->
+                    <div class="form-group full-width" style="margin-top: 15px; margin-bottom: 5px;">
+                      <h3 style="font-size: 1rem; border-bottom: 2px solid var(--border-color); padding-bottom: 4px; color: var(--text-secondary);">Campos Operativos Adicionales</h3>
+                    </div>
+
+                    <div class="form-group full-width">
+                      <label class="form-label" for="opsInstructions">Instrucciones Especiales de Entrega</label>
+                      <textarea id="opsInstructions" class="form-control" placeholder="Comentarios del conductor, códigos de acceso a muelle, número de PO, etc." rows="3" style="resize: vertical; min-height: 80px;"></textarea>
+                    </div>
+                  </div>
+
+                  <div class="form-footer-actions">
+                    <button type="button" class="btn btn-secondary" onclick="app.goToQuoteStep(2)">Regresar al Precio</button>
+                    <button type="submit" class="btn btn-primary" id="btnConfirmBooking">Confirmar Reserva (Book)</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- STEP 4: Success / Booking Confirmed Panel -->
+              <div id="quoteStep4Panel" style="display: none; text-align: center; padding: 24px 0;">
+                <div style="width: 72px; height: 72px; background-color: var(--success-light); color: var(--success-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px auto;">
+                  <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                  </svg>
+                </div>
+                
+                <h2 style="font-weight: 700; color: var(--text-main); margin-bottom: 12px;">¡Reserva Creada con Éxito!</h2>
+                <p style="color: var(--text-secondary); max-width: 500px; margin: 0 auto 24px auto;">
+                  Tu orden ha sido ingresada al sistema operativo de Contender Logistics. El transportista será despachado conforme a los horarios de carga indicados.
+                </p>
+
+                <div class="quote-result-card" style="max-width: 400px; margin-left: auto; margin-right: auto; padding: 20px;">
+                  <div style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 4px;">Código de Reserva (Booking ID)</div>
+                  <div style="font-size: 1.75rem; font-weight: 700; color: var(--primary-color);" id="confirmedBookingId">CT-84930</div>
+                </div>
+
+                <div style="display: flex; justify-content: center; gap: 16px; margin-top: 32px;">
+                  <button class="btn btn-secondary" onclick="app.switchView('bookings')">Ver mis Reservas</button>
+                  <button class="btn btn-primary" id="btnTrackConfirmedBooking" onclick="app.trackNewBooking()">Rastrear Envío</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. BOOKINGS VIEW -->
+        <section class="view-panel" id="view-bookings">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Listado de Reservas</h2>
+              <button class="btn btn-primary" onclick="app.switchView('quotes')" style="min-height: 38px; padding: 0 14px;">+ Nueva Reserva</button>
+            </div>
+            <div class="card-body" style="padding: 0;">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Booking ID</th>
+                      <th>Fecha</th>
+                      <th>Shipper (Origen)</th>
+                      <th>Consignee (Destino)</th>
+                      <th>Peso / Dim.</th>
+                      <th>Monto</th>
+                      <th>Estado</th>
+                      <th>Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bookingsTableBody">
+                    <!-- Rendered via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. TRACKING VIEW -->
+        <section class="view-panel" id="view-tracking">
+          <!-- Scenario Selector Demo Banner -->
+          <div class="card">
+            <div class="card-header" style="background-color: #f8fafc; border-bottom: 1px solid var(--border-color);">
+              <h3 class="card-title" style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary);">Demostración de escenarios del Carrier:</h3>
+              <span style="font-size: 0.8rem; color: var(--text-light);">Cambia entre estados para probar el Mockup</span>
+            </div>
+            <div class="card-body" style="padding: 12px 24px;">
+              <div class="tracking-selector-container">
+                <button class="btn-toggle-scenario active" id="btnScenarioApi" onclick="app.setTrackingScenario('api')">Carrier con API (Mapa)</button>
+                <button class="btn-toggle-scenario" id="btnScenarioLink" onclick="app.setTrackingScenario('link')">Carrier con Link Externo</button>
+                <button class="btn-toggle-scenario" id="btnScenarioFallback" onclick="app.setTrackingScenario('fallback')">Sin API/Link (Fallback)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Tracking Page Content -->
+          <div class="tracking-panel">
+            
+            <div class="tracking-search-bar card-body" style="background: white; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; margin-bottom: 8px;">
+              <div style="display: flex; gap: 10px; width: 100%; max-width: 600px;">
+                <input type="text" id="trackingSearchInput" class="form-control" placeholder="Buscar por Booking ID (ej: CT-10294)" value="CT-10294">
+                <button class="btn btn-primary" onclick="app.handleTrackingSearch()">Rastrear</button>
+              </div>
+            </div>
+
+            <!-- Double Column Layout -->
+            <div class="tracking-layout">
+              
+              <!-- Map Column (Only for Scenario 1 / API) -->
+              <div class="map-container" id="trackingMapContainer">
+                <!-- SVG map rendering of USA / Mexico border route -->
+                <svg class="map-svg" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Custom SVG paths representing North America land shapes (concept) -->
+                  <!-- Background grid -->
+                  <defs>
+                    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <rect width="20" height="20" fill="none" stroke="rgba(255, 255, 255, 0.15)" stroke-width="0.5"/>
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="#dbeafe"/>
+                  <rect width="100%" height="100%" fill="url(#grid)"/>
+
+                  <!-- Stylized Land masses -->
+                  <path class="svg-land" d="M50 80 h700 v250 c-10 10 -40 20 -90 10 c-80 -20 -150 -10 -220 20 c-50 20 -120 10 -180 -20 c-50 -20 -120 -10 -180 10 Z" />
+                  
+                  <!-- Dotted route line -->
+                  <path class="svg-route" id="trackingRoutePath" d="M120 180 Q 380 120 620 240" />
+
+                  <!-- Origin Marker (Dallas / ZIP 75201) -->
+                  <circle class="svg-marker" cx="120" cy="180" r="8" />
+                  <text x="120" y="202" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Dallas, TX</text>
+
+                  <!-- Destination Marker (Chicago / ZIP 60601) -->
+                  <circle class="svg-marker destination" cx="620" cy="240" r="8" />
+                  <text x="620" y="262" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Chicago, IL</text>
+
+                  <!-- Moving Truck along route -->
+                  <g id="truckIconOnMap">
+                    <!-- Little truck block -->
+                    <rect class="svg-truck" x="350" y="152" width="24" height="12" rx="2" />
+                    <rect class="svg-truck" x="370" y="155" width="6" height="8" rx="1" />
+                    <circle cx="355" cy="165" r="3" fill="#111" />
+                    <circle cx="367" cy="165" r="3" fill="#111" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Map fallback display for Link & Fallback Scenarios -->
+              <div class="fallback-tracking-card" id="trackingFallbackCard" style="display: none; height: 420px; align-content: center;">
+                <div class="fallback-icon" id="fallbackCardIcon">🔗</div>
+                <div class="fallback-title" id="fallbackCardTitle">Link de Rastreo Disponible</div>
+                <p class="fallback-desc" id="fallbackCardDesc">
+                  Este transportista no reporta coordenadas GPS automáticas por API. Sin embargo, provee una plataforma de seguimiento externa.
+                </p>
+                <div id="fallbackActionArea">
+                  <a href="https://www.carrier-tracking-portal.com/track?id=CT-8293-1" target="_blank" class="btn btn-primary" id="btnExternalTracking">Ir a la Web del Carrier &nearr;</a>
+                </div>
+              </div>
+
+              <!-- Status Info Timeline Column -->
+              <div class="card" style="margin-bottom: 0;">
+                <div class="card-header">
+                  <div style="display: flex; flex-direction: column;">
+                    <h2 class="card-title" id="trackingStatusHeader">En Tránsito</h2>
+                    <span style="font-size: 0.8rem; color: var(--text-light);" id="trackingInfoId">Reserva: CT-10294 | Carrier: Swift Logistics</span>
+                  </div>
+                  <span class="status-badge transit" id="trackingStatusBadge">En Tránsito</span>
+                </div>
+                <div class="card-body">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 24px; border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">
+                    <div>
+                      <div style="font-size: 0.75rem; color: var(--text-light); font-weight: 600; text-transform: uppercase;">Salida Estimada</div>
+                      <div style="font-size: 0.95rem; font-weight: 600; color: var(--text-main);" id="trackingInfoShipDate">15 de Jun, 2026</div>
+                    </div>
+                    <div style="text-align: right;">
+                      <div style="font-size: 0.75rem; color: var(--text-light); font-weight: 600; text-transform: uppercase;">Entrega Estimada</div>
+                      <div style="font-size: 0.95rem; font-weight: 600; color: var(--primary-color);" id="trackingInfoDeliveryDate">18 de Jun, 2026</div>
+                    </div>
+                  </div>
+
+                  <h3 style="font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 12px; letter-spacing: 0.5px;">Historial de Estado</h3>
+                  
+                  <div class="timeline" id="trackingTimeline">
+                    <!-- Rendered via JS based on Scenario -->
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 5. INVOICES VIEW -->
+        <section class="view-panel" id="view-invoices">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Historial de Facturación</h2>
+            </div>
+            <div class="card-body" style="padding: 0;">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Factura #</th>
+                      <th>Booking ID</th>
+                      <th>Fecha de Emisión</th>
+                      <th>Fecha de Vence</th>
+                      <th>Monto</th>
+                      <th>Estado</th>
+                      <th>Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody id="invoicesTableBody">
+                    <!-- Rendered via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. HELP & SUPPORT VIEW -->
+        <section class="view-panel" id="view-help">
+          <div class="dashboard-columns" style="grid-template-columns: 1.2fr 1fr;">
+            
+            <!-- Left Column: Support Form -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Contactar Soporte Operativo</h2>
+              </div>
+              <div class="card-body">
+                <form id="formSupport" onsubmit="app.handleSupportSubmit(event)">
+                  <div class="form-grid single-column">
+                    <div class="form-group">
+                      <label class="form-label required" for="supportSubject">Asunto</label>
+                      <input type="text" id="supportSubject" class="form-control" placeholder="Ej: Retraso en carga de reserva CT-1024" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label required" for="supportMessage">Mensaje detallado</label>
+                      <textarea id="supportMessage" class="form-control" placeholder="Describe tu solicitud o incidencia operativa para que un agente lo resuelva" rows="5" style="resize: vertical; min-height: 120px;" required></textarea>
+                    </div>
+                  </div>
+                  <div class="form-footer-actions" style="margin-top: 16px; padding-top: 16px;">
+                    <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Right Column: FAQs Accordion -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Preguntas Frecuentes (FAQs)</h2>
+              </div>
+              <div class="card-body">
+                <div class="accordion">
+                  
+                  <div class="accordion-item active" onclick="app.toggleAccordion(this)">
+                    <div class="accordion-header">¿Cómo funciona la cotización rápida?</div>
+                    <div class="accordion-content">
+                      Solo requiere códigos postales de origen y destino, peso total y las dimensiones del skid. No necesitas cargar direcciones exactas ni contactos hasta que decidas reservar, reduciendo la fricción inicial.
+                    </div>
+                  </div>
+
+                  <div class="accordion-item" onclick="app.toggleAccordion(this)">
+                    <div class="accordion-header">¿Qué pasa si mi carrier no tiene API de seguimiento?</div>
+                    <div class="accordion-content">
+                      El sistema proveerá automáticamente un enlace directo para rastrear en la web del transportista. Si no posee link externo, se activará un estado de fallback elegante con el historial cargado manualmente por el equipo de Contender.
+                    </div>
+                  </div>
+
+                  <div class="accordion-item" onclick="app.toggleAccordion(this)">
+                    <div class="accordion-header">¿Los precios de cotización son definitivos?</div>
+                    <div class="accordion-content">
+                      Los precios son altamente aproximados en base a tarifas vigentes. Sin embargo, pueden variar ligeramente si la carga difiere de las dimensiones declaradas, o si se agregan requerimientos adicionales en la recolección.
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Booking Details View Modal -->
+  <div class="modal-overlay" id="bookingDetailsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalBookingId">Detalles del Envío CT-10294</h3>
+        <button class="btn-close-modal" onclick="app.closeBookingDetailsModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        
+        <div class="detail-section">
+          <h4 class="detail-section-title">Información General</h4>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-label">Fecha de Solicitud</span>
+              <span class="detail-val" id="modalDate">15 de Junio, 2026</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Monto del Flete</span>
+              <span class="detail-val" id="modalPrice" style="color: var(--primary-color); font-weight: 700;">$1,452.80</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Estado</span>
+              <span class="detail-val" id="modalStatusBadge">En Tránsito</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Carga</span>
+              <span class="detail-val" id="modalCargoDetails">1200 lbs | 48x48x60 in</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h4 class="detail-section-title">Datos del Shipper (Origen)</h4>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-label">Compañía / Origen</span>
+              <span class="detail-val" id="modalShipCompany">Acme Industrial Inc</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">ZIP / Ciudad</span>
+              <span class="detail-val" id="modalShipCity">10001 - New York, NY</span>
+            </div>
+            <div class="detail-item" style="grid-column: span 2;">
+              <span class="detail-label">Dirección</span>
+              <span class="detail-val" id="modalShipAddress">456 Industrial Blvd, Suite A</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Contacto</span>
+              <span class="detail-val" id="modalShipContact">John Doe</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Teléfono</span>
+              <span class="detail-val" id="modalShipPhone">+1 555-9011</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h4 class="detail-section-title">Datos del Consignee (Destino)</h4>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-label">Compañía / Destino</span>
+              <span class="detail-val" id="modalConsCompany">Global Distributores</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">ZIP / Ciudad</span>
+              <span class="detail-val" id="modalConsCity">90001 - Los Angeles, CA</span>
+            </div>
+            <div class="detail-item" style="grid-column: span 2;">
+              <span class="detail-label">Dirección</span>
+              <span class="detail-val" id="modalConsAddress">1200 Warehouse Rd, Dock 4</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Contacto</span>
+              <span class="detail-val" id="modalConsContact">Sarah Smith</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Teléfono</span>
+              <span class="detail-val" id="modalConsPhone">+1 555-8944</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section" style="margin-bottom: 0;">
+          <h4 class="detail-section-title">Accessorials & Operaciones</h4>
+          <div class="detail-grid" style="grid-template-columns: 1fr;">
+            <div class="detail-item">
+              <span class="detail-label">Requerimientos especiales</span>
+              <span class="detail-val" id="modalAccessorials">Cita Previa, Rampa Hidráulica</span>
+            </div>
+            <div class="detail-item" style="margin-top: 8px;">
+              <span class="detail-label">Instrucciones Especiales</span>
+              <span class="detail-val" id="modalOpsNotes" style="font-style: italic;">Llamar 30 min antes de la recolección.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Messages Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Application Interaction Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

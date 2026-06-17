@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contender Logistics - Client Portal Mockup</title>
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --panel: #ffffff;
+            --border: #e6eaf2;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --primary: #1677ff;
+            --primary-dark: #145dcc;
+            --success: #16a34a;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --shadow: 0 8px 24px rgba(16, 24, 40, .06);
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: #fff;
+            border-right: 1px solid var(--border);
+            padding: 24px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 10px;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), #63a3ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            box-shadow: var(--shadow);
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 18px;
+            line-height: 1.1;
+        }
+
+        .brand small {
+            color: var(--muted);
+            display: block;
+            margin-top: 2px;
+            font-size: 12px;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav button {
+            border: none;
+            background: transparent;
+            text-align: left;
+            padding: 12px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            color: #334155;
+            font-size: 14px;
+            transition: .2s ease;
+        }
+
+        .nav button:hover {
+            background: #f3f6fb;
+        }
+
+        .nav button.active {
+            background: #eaf3ff;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            font-size: 12px;
+            color: var(--muted);
+            padding: 0 10px;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 28px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .topbar h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .topbar .user {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .grid {
+            display: grid;
+            gap: 18px;
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            margin: 0 0 6px 0;
+            font-size: 18px;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .hero {
+            padding: 28px;
+        }
+
+        .hero h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            max-width: 780px;
+        }
+
+        .actions {
+            margin-top: 22px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 11px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #334155;
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+        }
+
+        .stats {
+            margin-top: 18px;
+        }
+
+        .stat {
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #fcfdff;
+        }
+
+        .stat .label {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .stat .value {
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        /* Form */
+        .section-title {
+            font-size: 22px;
+            margin: 0 0 8px 0;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            margin: 0 0 22px 0;
+            font-size: 14px;
+        }
+
+        .steps {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .step .bubble {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            background: #eef2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+        .step.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .step.active .bubble {
+            background: var(--primary);
+            color: white;
+        }
+
+        .step.done .bubble {
+            background: #dbeafe;
+            color: var(--primary);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px 18px;
+        }
+
+        .form-full {
+            grid-column: 1 / -1;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .field label {
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .field small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .input,
+        .select,
+        .textarea {
+            width: 100%;
+            border: 1px solid #d7deea;
+            border-radius: 10px;
+            padding: 11px 12px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        .input:focus,
+        .select:focus,
+        .textarea:focus {
+            border-color: #8bb8ff;
+            box-shadow: 0 0 0 3px rgba(22, 119, 255, .12);
+        }
+
+        .textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 14px;
+            padding-top: 4px;
+        }
+
+        .check {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fafcff;
+            font-size: 14px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 22px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Quote result */
+        .quote-price {
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 8px 0 4px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-info {
+            background: #eaf3ff;
+            color: var(--primary);
+        }
+
+        .badge-success {
+            background: #eaf8ee;
+            color: var(--success);
+        }
+
+        .summary-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--border);
+            font-size: 14px;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        /* tables/cards */
+        .list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .shipment-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            background: #fff;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr auto;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .shipment-card h4 {
+            margin: 0 0 6px 0;
+            font-size: 16px;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status.in-transit {
+            background: #eaf3ff;
+            color: var(--primary);
+        }
+
+        .status.delivered {
+            background: #eaf8ee;
+            color: var(--success);
+        }
+
+        .status.pending {
+            background: #fff7ed;
+            color: var(--warning);
+        }
+
+        /* tracking */
+        .tracking-layout {
+            display: grid;
+            grid-template-columns: 1.25fr .9fr;
+            gap: 18px;
+        }
+
+        .map {
+            position: relative;
+            height: 430px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .5)),
+                linear-gradient(90deg, #eef4fb 1px, transparent 1px),
+                linear-gradient(#eef4fb 1px, transparent 1px),
+                #f8fbff;
+            background-size: auto, 48px 48px, 48px 48px, auto;
+        }
+
+        .route-line {
+            position: absolute;
+            left: 16%;
+            top: 58%;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, #93c5fd, #1677ff);
+            border-radius: 999px;
+        }
+
+        .point {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            background: #fff;
+            border: 4px solid var(--primary);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, .12);
+        }
+
+        .point.origin {
+            left: 15%;
+            top: 56%;
+        }
+
+        .point.current {
+            left: 47%;
+            top: 56%;
+        }
+
+        .point.destination {
+            left: 74%;
+            top: 56%;
+        }
+
+        .map-label {
+            position: absolute;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .label-origin {
+            left: 10%;
+            top: 63%;
+        }
+
+        .label-current {
+            left: 42%;
+            top: 46%;
+        }
+
+        .label-destination {
+            left: 70%;
+            top: 63%;
+        }
+
+        .timeline {
+            display: grid;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 22px 1fr;
+            gap: 10px;
+        }
+
+        .timeline-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 999px;
+            background: #cbd5e1;
+            margin-top: 4px;
+            position: relative;
+        }
+
+        .timeline-item.active .timeline-dot {
+            background: var(--primary);
+        }
+
+        .timeline-content {
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .timeline-content strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .timeline-content span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .scenario-switch {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 42px 18px;
+            color: var(--muted);
+        }
+
+        .mini-note {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        @media (max-width: 1100px) {
+
+            .tracking-layout,
+            .grid-3,
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .shipment-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .app {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">CL</div>
+                <div>
+                    <h1>Contender</h1>
+                    <small>Client Portal</small>
+                </div>
+            </div>
+
+            <nav class="nav">
+                <button class="nav-link active" data-page="home">Home / Overview</button>
+                <button class="nav-link" data-page="quotes">Quotes</button>
+                <button class="nav-link" data-page="bookings">Bookings / Shipments</button>
+                <button class="nav-link" data-page="tracking">Tracking</button>
+                <button class="nav-link" data-page="documents">Invoices / Documents</button>
+                <button class="nav-link" data-page="support">Help / Support</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                Mockup preliminar UX · flujo simple de cotización, booking y tracking.
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <h2 id="pageTitle">Home / Overview</h2>
+                <div class="user">Acme Manufacturing · Cliente</div>
+            </div>
+
+            <!-- HOME -->
+            <section id="home" class="page active">
+                <div class="card hero">
+                    <h3>Gestiona tus cargas de forma simple</h3>
+                    <p>
+                        Portal preliminar para cotizar envíos, avanzar a la reserva y rastrear pedidos
+                        sin exponer complejidad operativa interna. La experiencia prioriza acciones claras,
+                        menor fricción y visibilidad del estado del envío.
+                    </p>
+
+                    <div class="actions">
+                        <button class="btn btn-primary" onclick="goToPage('quotes')">Obtener cotización</button>
+                        <button class="btn btn-secondary" onclick="goToPage('bookings')">Reservar envío</button>
+                        <button class="btn btn-secondary" onclick="goToPage('tracking')">Rastrear envío</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-3 stats">
+                    <div class="card stat">
+                        <div class="label">Cotizaciones este mes</div>
+                        <div class="value">24</div>
+                    </div>
+                    <div class="card stat">
+                        <div class="label">Envíos en tránsito</div>
+                        <div class="value">8</div>
+                    </div>
+                    <div class="card stat">
+                        <div class="label">Entregas completadas</div>
+                        <div class="value">112</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-3" style="margin-top:18px;">
+                    <div class="card">
+                        <h3>Cotización rápida</h3>
+                        <p>
+                            Ingresa solo origen, destino y datos de carga. Los detalles de shipper y consignee
+                            se solicitan después, al reservar.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3>Booking progresivo</h3>
+                        <p>
+                            Completa direcciones, contactos y horarios únicamente después de aceptar la cotización.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3>Tracking visible</h3>
+                        <p>
+                            Mapa aproximado, historial de estados y fallback elegante si no existe integración API.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUOTES -->
+            <section id="quotes" class="page">
+                <div class="card">
+                    <h3 class="section-title">Quote</h3>
+                    <p class="section-subtitle">
+                        Paso 1 simplificado. Solo pedimos la información mínima para calcular un precio estimado.
+                    </p>
+
+                    <div class="steps">
+                        <div class="step active">
+                            <div class="bubble">1</div> Quote details
+                        </div>
+                        <div class="step">
+                            <div class="bubble">2</div> Price result
+                        </div>
+                        <div class="step">
+                            <div class="bubble">3</div> Booking
+                        </div>
+                        <div class="step">
+                            <div class="bubble">4</div> Tracking
+                        </div>
+                    </div>
+
+                    <div id="quoteFormView">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label>ZIP / Código postal origen</label>
+                                <input id="originZip" class="input" placeholder="Ej. 77001" />
+                                <small>La ciudad puede autocompletarse cuando sea posible.</small>
+                            </div>
+
+                            <div class="field">
+                                <label>Ciudad origen</label>
+                                <input id="originCity" class="input" placeholder="Autocompletada / editable" />
+                            </div>
+
+                            <div class="field">
+                                <label>ZIP / Código postal destino</label>
+                                <input id="destinationZip" class="input" placeholder="Ej. 30301" />
+                            </div>
+
+                            <div class="field">
+                                <label>Ciudad destino</label>
+                                <input id="destinationCity" class="input" placeholder="Autocompletada / editable" />
+                            </div>
+
+                            <div class="field">
+                                <label>Tipo de carga</label>
+                                <select id="loadType" class="select">
+                                    <option>Skid / Pallet</option>
+                                    <option>Crated</option>
+                                    <option>Loose freight</option>
+                                    <option>Partial truckload</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label>Peso total (lb)</label>
+                                <input id="weight" class="input" type="number" placeholder="Ej. 1200" />
+                            </div>
+
+                            <div class="field">
+                                <label>Largo (in)</label>
+                                <input id="length" class="input" type="number" placeholder="48" />
+                            </div>
+
+                            <div class="field">
+                                <label>Ancho (in)</label>
+                                <input id="width" class="input" type="number" placeholder="40" />
+                            </div>
+
+                            <div class="field">
+                                <label>Alto (in)</label>
+                                <input id="height" class="input" type="number" placeholder="52" />
+                            </div>
+
+                            <div class="field">
+                                <label>Fecha estimada</label>
+                                <input id="shipDate" class="input" type="date" />
+                            </div>
+
+                            <div class="field form-full">
+                                <label>Accessorials</label>
+                                <div class="checkbox-group">
+                                    <label class="check"><input type="checkbox" value="Appointment"> Appointment</label>
+                                    <label class="check"><input type="checkbox" value="Tailgate"> Tailgate</label>
+                                    <label class="check"><input type="checkbox" value="Residential"> Residential</label>
+                                    <label class="check"><input type="checkbox" value="Liftgate"> Liftgate</label>
+                                    <label class="check"><input type="checkbox" value="Limited access"> Limited
+                                        access</label>
+                                </div>
+                                <small>Estos extras pueden afectar el precio final.</small>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <div class="hint">No pedimos shipper/consignee detallado en esta etapa.</div>
+                            <button class="btn btn-primary" onclick="generateQuote()">Ver cotización</button>
+                        </div>
+                    </div>
+
+                    <div id="quoteResultView" class="hidden">
+                        <div class="grid grid-2">
+                            <div class="card" style="padding:20px; box-shadow:none;">
+                                <span class="badge badge-success">Estimated rate available</span>
+                                <div class="quote-price" id="quotePrice">$1,420</div>
+                                <p>
+                                    Precio estimado basado en la información mínima ingresada.
+                                    El valor puede cambiar cuando se agreguen direcciones completas,
+                                    contactos y detalles operativos en la reserva.
+                                </p>
+
+                                <div class="actions" style="margin-top:18px;">
+                                    <button class="btn btn-primary" onclick="openBookingFromQuote()">Continuar a
+                                        booking</button>
+                                    <button class="btn btn-secondary" onclick="editQuote()">Editar cotización</button>
+                                </div>
+                            </div>
+
+                            <div class="card" style="padding:20px; box-shadow:none;">
+                                <h3 style="margin-bottom:10px;">Resumen</h3>
+                                <div class="summary-list" id="quoteSummary"></div>
+                                <div class="mini-note">
+                                    Nota: la disponibilidad y pricing final pueden ajustarse con información adicional.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BOOKINGS -->
+            <section id="bookings" class="page">
+                <div class="card">
+                    <h3 class="section-title">Booking / Shipment details</h3>
+                    <p class="section-subtitle">
+                        Segundo paso. Aquí se recolecta la información operativa detallada luego de la cotización.
+                    </p>
+
+                    <div class="steps">
+                        <div class="step done">
+                            <div class="bubble">1</div> Quote details
+                        </div>
+                        <div class="step done">
+                            <div class="bubble">2</div> Price result
+                        </div>
+                        <div class="step active">
+                            <div class="bubble">3</div> Booking
+                        </div>
+                        <div class="step">
+                            <div class="bubble">4</div> Tracking
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="field form-full">
+                            <label>Referencia de cotización</label>
+                            <input id="bookingQuoteRef" class="input" placeholder="Ej. QT-2026-0198" />
+                        </div>
+
+                        <div class="field">
+                            <label>Dirección completa origen</label>
+                            <input class="input" placeholder="123 Industrial Rd, Houston, TX" />
+                        </div>
+
+                        <div class="field">
+                            <label>Dirección completa destino</label>
+                            <input class="input" placeholder="890 Commerce St, Atlanta, GA" />
+                        </div>
+
+                        <div class="field">
+                            <label>Shipper / Empresa origen</label>
+                            <input class="input" placeholder="Nombre empresa origen" />
+                        </div>
+
+                        <div class="field">
+                            <label>Consignee / Empresa destino</label>
+                            <input class="input" placeholder="Nombre empresa destino" />
+                        </div>
+
+                        <div class="field">
+                            <label>Contacto origen</label>
+                            <input class="input" placeholder="Nombre y teléfono" />
+                        </div>
+
+                        <div class="field">
+                            <label>Contacto destino</label>
+                            <input class="input" placeholder="Nombre y teléfono" />
+                        </div>
+
+                        <div class="field">
+                            <label>Pickup window</label>
+                            <input class="input" type="datetime-local" />
+                        </div>
+
+                        <div class="field">
+                            <label>Delivery window</label>
+                            <input class="input" type="datetime-local" />
+                        </div>
+
+                        <div class="field form-full">
+                            <label>Notas operativas</label>
+                            <textarea class="textarea"
+                                placeholder="Instrucciones de acceso, referencias, restricciones, etc."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <div class="hint">Los campos operativos aparecen solo después del paso de cotización.</div>
+                        <button class="btn btn-primary" onclick="createBooking()">Confirmar booking</button>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top:18px;">
+                    <h3 style="margin-bottom:14px;">Shipments recientes</h3>
+                    <div class="list">
+                        <div class="shipment-card">
+                            <div>
+                                <h4>SH-24081 · Houston, TX → Atlanta, GA</h4>
+                                <div class="muted">1 skid · 1,200 lb · Pickup Jun 12</div>
+                            </div>
+                            <div>
+                                <div class="muted">Carrier</div>
+                                <strong>Blue Route Freight</strong>
+                            </div>
+                            <div>
+                                <div class="muted">Estado</div>
+                                <span class="status in-transit">In transit</span>
+                            </div>
+                            <div>
+                                <button class="btn btn-secondary" onclick="goToPage('tracking')">Track</button>
+                            </div>
+                        </div>
+
+                        <div class="shipment-card">
+                            <div>
+                                <h4>SH-24074 · Dallas, TX → Phoenix, AZ</h4>
+                                <div class="muted">2 pallets · 2,480 lb · Pickup Jun 08</div>
+                            </div>
+                            <div>
+                                <div class="muted">Carrier</div>
+                                <strong>SunWest Carrier</strong>
+                            </div>
+                            <div>
+                                <div class="muted">Estado</div>
+                                <span class="status delivered">Delivered</span>
+                            </div>
+                            <div>
+                                <button class="btn btn-secondary" onclick="goToPage('tracking')">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TRACKING -->
+            <section id="tracking" class="page">
+                <div class="card">
+                    <h3 class="section-title">Tracking</h3>
+                    <p class="section-subtitle">
+                        Visibilidad basada en estado y ubicación general. No simula movimiento en tiempo real.
+                    </p>
+
+                    <div class="scenario-switch">
+                        <button class="btn btn-primary" onclick="setTrackingScenario('api')">Carrier con API</button>
+                        <button class="btn btn-secondary" onclick="setTrackingScenario('link')">Carrier con tracking
+                            link</button>
+                        <button class="btn btn-secondary" onclick="setTrackingScenario('fallback')">Sin API y sin
+                            link</button>
+                    </div>
+
+                    <!-- API scenario -->
+                    <div id="tracking-api">
+                        <div class="tracking-layout">
+                            <div class="card" style="padding:16px; box-shadow:none;">
+                                <div class="map">
+                                    <div class="route-line"></div>
+                                    <div class="point origin"></div>
+                                    <div class="point current"></div>
+                                    <div class="point destination"></div>
+
+                                    <div class="map-label label-origin">
+                                        <strong>Origen</strong><br />Houston, TX
+                                    </div>
+                                    <div class="map-label label-current">
+                                        <strong>Ubicación estimada</strong><br />Jackson, MS
+                                    </div>
+                                    <div class="map-label label-destination">
+                                        <strong>Destino</strong><br />Atlanta, GA
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card" style="box-shadow:none;">
+                                <span class="badge badge-info">API tracking available</span>
+                                <div style="margin-top:14px;">
+                                    <strong>Shipment SH-24081</strong>
+                                    <p class="muted" style="margin-top:6px;">Blue Route Freight · Última actualización
+                                        hace 38 min</p>
+                                </div>
+
+                                <div class="timeline">
+                                    <div class="timeline-item active">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-content">
+                                            <strong>In transit</strong>
+                                            <span>Jackson, MS · 09:42 AM</span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item active">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-content">
+                                            <strong>Picked up</strong>
+                                            <span>Houston, TX · Jun 12 · 02:15 PM</span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-content">
+                                            <strong>Estimated delivery</strong>
+                                            <span>Atlanta, GA · Jun 14 · 04:00 PM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LINK scenario -->
+                    <div id="tracking-link" class="hidden">
+                        <div class="grid grid-2">
+                            <div class="card" style="box-shadow:none;">
+                                <h3>Tracking link available</h3>
+                                <p>
+                                    Este carrier no expone tracking por API dentro del portal, pero sí provee
+                                    un enlace externo para consultar el estado del envío.
+                                </p>
+                                <div class="actions">
+                                    <button class="btn btn-primary">Abrir tracking externo</button>
+                                </div>
+                            </div>
+                            <div class="card" style="box-shadow:none;">
+                                <h3>Shipment summary</h3>
+                                <div class="summary-list">
+                                    <div class="summary-item"><span>Shipment ID</span><strong>SH-24110</strong></div>
+                                    <div class="summary-item"><span>Route</span><strong>Chicago, IL → Miami, FL</strong>
+                                    </div>
+                                    <div class="summary-item"><span>Carrier</span><strong>Northlane Freight</strong>
+                                    </div>
+                                    <div class="summary-item"><span>Status</span><strong>Tracking handled
+                                            externally</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FALLBACK scenario -->
+                    <div id="tracking-fallback" class="hidden">
+                        <div class="card" style="box-shadow:none;">
+                            <div class="empty">
+                                <h3 style="margin-bottom:8px;">Tracking unavailable in portal</h3>
+                                <p style="max-width:680px; margin:0 auto;">
+                                    Este carrier no tiene tracking por API ni link externo disponible.
+                                    Aun así, el envío sigue gestionado por operaciones y el cliente puede ver
+                                    el último estado operativo conocido dentro del portal.
+                                </p>
+
+                                <div style="margin-top:18px;">
+                                    <span class="badge badge-info">Last known status: Picked up</span>
+                                </div>
+
+                                <div class="mini-note" style="margin-top:12px;">
+                                    Próxima actualización estimada por soporte/logística.
+                                </div>
+
+                                <div class="actions" style="justify-content:center;">
+                                    <button class="btn btn-secondary" onclick="goToPage('support')">Contactar
+                                        soporte</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DOCUMENTS -->
+            <section id="documents" class="page">
+                <div class="card">
+                    <h3 class="section-title">Invoices / Documents</h3>
+                    <p class="section-subtitle">
+                        Área liviana para acceso a documentación relevante del cliente.
+                    </p>
+
+                    <div class="list">
+                        <div class="shipment-card">
+                            <div>
+                                <h4>Invoice INV-10291</h4>
+                                <div class="muted">Shipment SH-24081 · Jun 2026</div>
+                            </div>
+                            <div>
+                                <div class="muted">Amount</div>
+                                <strong>$1,420.00</strong>
+                            </div>
+                            <div>
+                                <div class="muted">Status</div>
+                                <span class="status pending">Pending</span>
+                            </div>
+                            <div>
+                                <button class="btn btn-secondary">Download PDF</button>
+                            </div>
+                        </div>
+
+                        <div class="shipment-card">
+                            <div>
+                                <h4>BOL / Proof of Delivery</h4>
+                                <div class="muted">Shipment SH-24074 · Delivered</div>
+                            </div>
+                            <div>
+                                <div class="muted">Document type</div>
+                                <strong>POD</strong>
+                            </div>
+                            <div>
+                                <div class="muted">Availability</div>
+                                <span class="status delivered">Available</span>
+                            </div>
+                            <div>
+                                <button class="btn btn-secondary">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SUPPORT -->
+            <section id="support" class="page">
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h3 class="section-title">Help / Support</h3>
+                        <p class="section-subtitle">
+                            Soporte contextual y punto de contacto cuando el tracking o la operación requiere
+                            asistencia.
+                        </p>
+
+                        <div class="form-grid" style="grid-template-columns:1fr;">
+                            <div class="field">
+                                <label>Asunto</label>
+                                <input class="input" placeholder="Ej. Consulta sobre entrega / tracking / factura" />
+                            </div>
+
+                            <div class="field">
+                                <label>Mensaje</label>
+                                <textarea class="textarea" placeholder="Describe tu consulta"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <div class="hint">También se puede conectar con chat o ticketing en una siguiente iteración.
+                            </div>
+                            <button class="btn btn-primary">Enviar consulta</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin-bottom:14px;">Información rápida</h3>
+                        <div class="summary-list">
+                            <div class="summary-item"><span>Email
+                                    soporte</span><strong>support@contenderlogistics.com</strong></div>
+                            <div class="summary-item"><span>Horario</span><strong>Lun–Vie · 8:00 AM – 6:00 PM</strong>
+                            </div>
+                            <div class="summary-item"><span>Tiempo de respuesta</span><strong>Menos de 4 horas
+                                    hábiles</strong></div>
+                            <div class="summary-item"><span>Casos frecuentes</span><strong>Tracking, booking, invoices,
+                                    POD</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        const pageTitle = document.getElementById('pageTitle');
+
+        function goToPage(pageId) {
+            pages.forEach(page => page.classList.remove('active'));
+            navLinks.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(pageId).classList.add('active');
+            const activeBtn = document.querySelector(`.nav-link[data-page="${pageId}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                pageTitle.textContent = activeBtn.textContent;
+            } else {
+                const titles = {
+                    home: 'Home / Overview',
+                    quotes: 'Quotes',
+                    bookings: 'Bookings / Shipments',
+                    tracking: 'Tracking',
+                    documents: 'Invoices / Documents',
+                    support: 'Help / Support'
+                };
+                pageTitle.textContent = titles[pageId] || 'Portal';
+            }
+        }
+
+        navLinks.forEach(btn => {
+            btn.addEventListener('click', () => goToPage(btn.dataset.page));
+        });
+
+        const zipCityMap = {
+            "77001": "Houston, TX",
+            "30301": "Atlanta, GA",
+            "75201": "Dallas, TX",
+            "85001": "Phoenix, AZ",
+            "60601": "Chicago, IL",
+            "33101": "Miami, FL"
+        };
+
+        function autoFillCity(zipInputId, cityInputId) {
+            const zip = document.getElementById(zipInputId).value.trim();
+            const cityField = document.getElementById(cityInputId);
+            if (zipCityMap[zip]) {
+                cityField.value = zipCityMap[zip];
+            }
+        }
+
+        document.getElementById('originZip').addEventListener('blur', () => autoFillCity('originZip', 'originCity'));
+        document.getElementById('destinationZip').addEventListener('blur', () => autoFillCity('destinationZip', 'destinationCity'));
+
+        function generateQuote() {
+            const originZip = document.getElementById('originZip').value || '77001';
+            const destinationZip = document.getElementById('destinationZip').value || '30301';
+            const originCity = document.getElementById('originCity').value || zipCityMap[originZip] || 'Houston, TX';
+            const destinationCity = document.getElementById('destinationCity').value || zipCityMap[destinationZip] || 'Atlanta, GA';
+            const weight = parseFloat(document.getElementById('weight').value || 1200);
+            const length = parseFloat(document.getElementById('length').value || 48);
+            const width = parseFloat(document.getElementById('width').value || 40);
+            const height = parseFloat(document.getElementById('height').value || 52);
+            const loadType = document.getElementById('loadType').value;
+            const shipDate = document.getElementById('shipDate').value || '2026-06-12';
+
+            let base = 850;
+            base += weight * 0.22;
+            base += ((length * width * height) / 1728) * 4;
+
+            const checked = [...document.querySelectorAll('.checkbox-group input:checked')].map(i => i.value);
+            base += checked.length * 35;
+
+            const quote = Math.round(base);
+
+            document.getElementById('quotePrice').textContent = `$${quote.toLocaleString()}`;
+
+            document.getElementById('quoteSummary').innerHTML = `
+        <div class="summary-item"><span>Origen</span><strong>${originCity}</strong></div>
+        <div class="summary-item"><span>Destino</span><strong>${destinationCity}</strong></div>
+        <div class="summary-item"><span>Carga</span><strong>${loadType}</strong></div>
+        <div class="summary-item"><span>Dimensiones</span><strong>${length} × ${width} × ${height} in</strong></div>
+        <div class="summary-item"><span>Peso</span><strong>${weight} lb</strong></div>
+        <div class="summary-item"><span>Fecha</span><strong>${shipDate}</strong></div>
+        <div class="summary-item"><span>Accessorials</span><strong>${checked.length ? checked.join(', ') : 'None'}</strong></div>
+      `;
+
+            document.getElementById('quoteFormView').classList.add('hidden');
+            document.getElementById('quoteResultView').classList.remove('hidden');
+        }
+
+        function editQuote() {
+            document.getElementById('quoteFormView').classList.remove('hidden');
+            document.getElementById('quoteResultView').classList.add('hidden');
+        }
+
+        function openBookingFromQuote() {
+            document.getElementById('bookingQuoteRef').value = 'QT-2026-0198';
+            goToPage('bookings');
+        }
+
+        function createBooking() {
+            alert('Mockup: booking confirmado.\nSiguiente paso sugerido: abrir detalle del shipment y tracking.');
+            goToPage('tracking');
+        }
+
+        function setTrackingScenario(type) {
+            const api = document.getElementById('tracking-api');
+            const link = document.getElementById('tracking-link');
+            const fallback = document.getElementById('tracking-fallback');
+
+            api.classList.add('hidden');
+            link.classList.add('hidden');
+            fallback.classList.add('hidden');
+
+            document.querySelectorAll('.scenario-switch .btn').forEach(b => {
+                b.classList.remove('btn-primary');
+                b.classList.add('btn-secondary');
+            });
+
+            if (type === 'api') {
+                api.classList.remove('hidden');
+                document.querySelectorAll('.scenario-switch .btn')[0].classList.remove('btn-secondary');
+                document.querySelectorAll('.scenario-switch .btn')[0].classList.add('btn-primary');
+            }
+            if (type === 'link') {
+                link.classList.remove('hidden');
+                document.querySelectorAll('.scenario-switch .btn')[1].classList.remove('btn-secondary');
+                document.querySelectorAll('.scenario-switch .btn')[1].classList.add('btn-primary');
+            }
+            if (type === 'fallback') {
+                fallback.classList.remove('hidden');
+                document.querySelectorAll('.scenario-switch .btn')[2].classList.remove('btn-secondary');
+                document.querySelectorAll('.scenario-switch .btn')[2].classList.add('btn-primary');
+            }
+        }
+    </script>
+</body>
+
+</html>
