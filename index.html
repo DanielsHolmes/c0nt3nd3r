@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8" />
@@ -687,66 +687,66 @@
             </nav>
 
             <div class="sidebar-footer">
-                Mockup preliminar UX · flujo simple de cotización, booking y tracking.
+                Preliminary UX Mockup · simple flow for quoting, booking, and tracking.
             </div>
         </aside>
 
         <main class="main">
             <div class="topbar">
                 <h2 id="pageTitle">Home / Overview</h2>
-                <div class="user">Acme Manufacturing · Cliente</div>
+                <div class="user">Acme Manufacturing · Client</div>
             </div>
 
             <!-- HOME -->
             <section id="home" class="page active">
                 <div class="card hero">
-                    <h3>Gestiona tus cargas de forma simple</h3>
+                    <h3>Manage your shipments easily</h3>
                     <p>
-                        Portal preliminar para cotizar envíos, avanzar a la reserva y rastrear pedidos
-                        sin exponer complejidad operativa interna. La experiencia prioriza acciones claras,
-                        menor fricción y visibilidad del estado del envío.
+                        Preliminary portal to quote shipments, proceed to booking, and track orders
+                        without exposing internal operational complexity. The experience prioritizes clear actions,
+                        reduced friction, and shipment status visibility.
                     </p>
 
                     <div class="actions">
-                        <button class="btn btn-primary" onclick="goToPage('quotes')">Obtener cotización</button>
-                        <button class="btn btn-secondary" onclick="goToPage('bookings')">Reservar envío</button>
-                        <button class="btn btn-secondary" onclick="goToPage('tracking')">Rastrear envío</button>
+                        <button class="btn btn-primary" onclick="goToPage('quotes')">Get a quote</button>
+                        <button class="btn btn-secondary" onclick="goToPage('bookings')">Book shipment</button>
+                        <button class="btn btn-secondary" onclick="goToPage('tracking')">Track shipment</button>
                     </div>
                 </div>
 
                 <div class="grid grid-3 stats">
                     <div class="card stat">
-                        <div class="label">Cotizaciones este mes</div>
+                        <div class="label">Quotes this month</div>
                         <div class="value">24</div>
                     </div>
                     <div class="card stat">
-                        <div class="label">Envíos en tránsito</div>
+                        <div class="label">Shipments in transit</div>
                         <div class="value">8</div>
                     </div>
                     <div class="card stat">
-                        <div class="label">Entregas completadas</div>
+                        <div class="label">Completed deliveries</div>
                         <div class="value">112</div>
                     </div>
                 </div>
 
                 <div class="grid grid-3" style="margin-top:18px;">
                     <div class="card">
-                        <h3>Cotización rápida</h3>
+                        <h3>Quick quote</h3>
                         <p>
-                            Ingresa solo origen, destino y datos de carga. Los detalles de shipper y consignee
-                            se solicitan después, al reservar.
+                            Enter only origin, destination, and cargo details. Shipper and consignee details
+                            are requested later, during booking.
                         </p>
                     </div>
                     <div class="card">
-                        <h3>Booking progresivo</h3>
+                        <h3>Progressive booking</h3>
                         <p>
-                            Completa direcciones, contactos y horarios únicamente después de aceptar la cotización.
+                            Complete addresses, contacts, and schedules only after accepting the quote.
                         </p>
                     </div>
                     <div class="card">
-                        <h3>Tracking visible</h3>
+                        <h3>Visible tracking</h3>
                         <p>
-                            Mapa aproximado, historial de estados y fallback elegante si no existe integración API.
+                            Approximate map, status history, and elegant fallback if there is no API integration.
                         </p>
                     </div>
                 </div>
@@ -757,7 +757,7 @@
                 <div class="card">
                     <h3 class="section-title">Quote</h3>
                     <p class="section-subtitle">
-                        Paso 1 simplificado. Solo pedimos la información mínima para calcular un precio estimado.
+                        Simplified Step 1. We only ask for the minimum information to calculate an estimated price.
                     </p>
 
                     <div class="steps">
@@ -778,28 +778,28 @@
                     <div id="quoteFormView">
                         <div class="form-grid">
                             <div class="field">
-                                <label>ZIP / Código postal origen</label>
-                                <input id="originZip" class="input" placeholder="Ej. 77001" />
-                                <small>La ciudad puede autocompletarse cuando sea posible.</small>
+                                <label>Origin ZIP / Postal Code</label>
+                                <input id="originZip" class="input" placeholder="e.g., 77001" />
+                                <small>City can be autocompleted when possible.</small>
                             </div>
 
                             <div class="field">
-                                <label>Ciudad origen</label>
-                                <input id="originCity" class="input" placeholder="Autocompletada / editable" />
+                                <label>Origin City</label>
+                                <input id="originCity" class="input" placeholder="Autocompleted / editable" />
                             </div>
 
                             <div class="field">
-                                <label>ZIP / Código postal destino</label>
-                                <input id="destinationZip" class="input" placeholder="Ej. 30301" />
+                                <label>Destination ZIP / Postal Code</label>
+                                <input id="destinationZip" class="input" placeholder="e.g., 30301" />
                             </div>
 
                             <div class="field">
-                                <label>Ciudad destino</label>
-                                <input id="destinationCity" class="input" placeholder="Autocompletada / editable" />
+                                <label>Destination City</label>
+                                <input id="destinationCity" class="input" placeholder="Autocompleted / editable" />
                             </div>
 
                             <div class="field">
-                                <label>Tipo de carga</label>
+                                <label>Load Type</label>
                                 <select id="loadType" class="select">
                                     <option>Skid / Pallet</option>
                                     <option>Crated</option>
@@ -809,27 +809,27 @@
                             </div>
 
                             <div class="field">
-                                <label>Peso total (lb)</label>
-                                <input id="weight" class="input" type="number" placeholder="Ej. 1200" />
+                                <label>Total Weight (lb)</label>
+                                <input id="weight" class="input" type="number" placeholder="e.g., 1200" />
                             </div>
 
                             <div class="field">
-                                <label>Largo (in)</label>
+                                <label>Length (in)</label>
                                 <input id="length" class="input" type="number" placeholder="48" />
                             </div>
 
                             <div class="field">
-                                <label>Ancho (in)</label>
+                                <label>Width (in)</label>
                                 <input id="width" class="input" type="number" placeholder="40" />
                             </div>
 
                             <div class="field">
-                                <label>Alto (in)</label>
+                                <label>Height (in)</label>
                                 <input id="height" class="input" type="number" placeholder="52" />
                             </div>
 
                             <div class="field">
-                                <label>Fecha estimada</label>
+                                <label>Estimated Date</label>
                                 <input id="shipDate" class="input" type="date" />
                             </div>
 
@@ -840,16 +840,15 @@
                                     <label class="check"><input type="checkbox" value="Tailgate"> Tailgate</label>
                                     <label class="check"><input type="checkbox" value="Residential"> Residential</label>
                                     <label class="check"><input type="checkbox" value="Liftgate"> Liftgate</label>
-                                    <label class="check"><input type="checkbox" value="Limited access"> Limited
-                                        access</label>
+                                    <label class="check"><input type="checkbox" value="Limited access"> Limited access</label>
                                 </div>
-                                <small>Estos extras pueden afectar el precio final.</small>
+                                <small>These extras may affect the final price.</small>
                             </div>
                         </div>
 
                         <div class="form-actions">
-                            <div class="hint">No pedimos shipper/consignee detallado en esta etapa.</div>
-                            <button class="btn btn-primary" onclick="generateQuote()">Ver cotización</button>
+                            <div class="hint">We do not request detailed shipper/consignee at this stage.</div>
+                            <button class="btn btn-primary" onclick="generateQuote()">View Quote</button>
                         </div>
                     </div>
 
@@ -859,23 +858,22 @@
                                 <span class="badge badge-success">Estimated rate available</span>
                                 <div class="quote-price" id="quotePrice">$1,420</div>
                                 <p>
-                                    Precio estimado basado en la información mínima ingresada.
-                                    El valor puede cambiar cuando se agreguen direcciones completas,
-                                    contactos y detalles operativos en la reserva.
+                                    Estimated price based on the minimum information entered.
+                                    The price may change when complete addresses,
+                                    contacts, and operational details are added in the booking.
                                 </p>
 
                                 <div class="actions" style="margin-top:18px;">
-                                    <button class="btn btn-primary" onclick="openBookingFromQuote()">Continuar a
-                                        booking</button>
-                                    <button class="btn btn-secondary" onclick="editQuote()">Editar cotización</button>
+                                    <button class="btn btn-primary" onclick="openBookingFromQuote()">Continue to booking</button>
+                                    <button class="btn btn-secondary" onclick="editQuote()">Edit quote</button>
                                 </div>
                             </div>
 
                             <div class="card" style="padding:20px; box-shadow:none;">
-                                <h3 style="margin-bottom:10px;">Resumen</h3>
+                                <h3 style="margin-bottom:10px;">Summary</h3>
                                 <div class="summary-list" id="quoteSummary"></div>
                                 <div class="mini-note">
-                                    Nota: la disponibilidad y pricing final pueden ajustarse con información adicional.
+                                    Note: final availability and pricing may be adjusted with additional information.
                                 </div>
                             </div>
                         </div>
@@ -888,7 +886,7 @@
                 <div class="card">
                     <h3 class="section-title">Booking / Shipment details</h3>
                     <p class="section-subtitle">
-                        Segundo paso. Aquí se recolecta la información operativa detallada luego de la cotización.
+                        Step 2. Detailed operational information is collected here after the quote.
                     </p>
 
                     <div class="steps">
@@ -908,38 +906,38 @@
 
                     <div class="form-grid">
                         <div class="field form-full">
-                            <label>Referencia de cotización</label>
-                            <input id="bookingQuoteRef" class="input" placeholder="Ej. QT-2026-0198" />
+                            <label>Quote Reference</label>
+                            <input id="bookingQuoteRef" class="input" placeholder="e.g., QT-2026-0198" />
                         </div>
 
                         <div class="field">
-                            <label>Dirección completa origen</label>
+                            <label>Complete Origin Address</label>
                             <input class="input" placeholder="123 Industrial Rd, Houston, TX" />
                         </div>
 
                         <div class="field">
-                            <label>Dirección completa destino</label>
+                            <label>Complete Destination Address</label>
                             <input class="input" placeholder="890 Commerce St, Atlanta, GA" />
                         </div>
 
                         <div class="field">
-                            <label>Shipper / Empresa origen</label>
-                            <input class="input" placeholder="Nombre empresa origen" />
+                            <label>Shipper / Origin Company</label>
+                            <input class="input" placeholder="Origin company name" />
                         </div>
 
                         <div class="field">
-                            <label>Consignee / Empresa destino</label>
-                            <input class="input" placeholder="Nombre empresa destino" />
+                            <label>Consignee / Destination Company</label>
+                            <input class="input" placeholder="Destination company name" />
                         </div>
 
                         <div class="field">
-                            <label>Contacto origen</label>
-                            <input class="input" placeholder="Nombre y teléfono" />
+                            <label>Origin Contact</label>
+                            <input class="input" placeholder="Name and phone" />
                         </div>
 
                         <div class="field">
-                            <label>Contacto destino</label>
-                            <input class="input" placeholder="Nombre y teléfono" />
+                            <label>Destination Contact</label>
+                            <input class="input" placeholder="Name and phone" />
                         </div>
 
                         <div class="field">
@@ -953,20 +951,20 @@
                         </div>
 
                         <div class="field form-full">
-                            <label>Notas operativas</label>
+                            <label>Operational Notes</label>
                             <textarea class="textarea"
-                                placeholder="Instrucciones de acceso, referencias, restricciones, etc."></textarea>
+                                placeholder="Access instructions, references, restrictions, etc."></textarea>
                         </div>
                     </div>
 
                     <div class="form-actions">
-                        <div class="hint">Los campos operativos aparecen solo después del paso de cotización.</div>
-                        <button class="btn btn-primary" onclick="createBooking()">Confirmar booking</button>
+                        <div class="hint">Operational fields appear only after the quote step.</div>
+                        <button class="btn btn-primary" onclick="createBooking()">Confirm Booking</button>
                     </div>
                 </div>
 
                 <div class="card" style="margin-top:18px;">
-                    <h3 style="margin-bottom:14px;">Shipments recientes</h3>
+                    <h3 style="margin-bottom:14px;">Recent Shipments</h3>
                     <div class="list">
                         <div class="shipment-card">
                             <div>
@@ -978,7 +976,7 @@
                                 <strong>Blue Route Freight</strong>
                             </div>
                             <div>
-                                <div class="muted">Estado</div>
+                                <div class="muted">Status</div>
                                 <span class="status in-transit">In transit</span>
                             </div>
                             <div>
@@ -996,7 +994,7 @@
                                 <strong>SunWest Carrier</strong>
                             </div>
                             <div>
-                                <div class="muted">Estado</div>
+                                <div class="muted">Status</div>
                                 <span class="status delivered">Delivered</span>
                             </div>
                             <div>
@@ -1005,22 +1003,18 @@
                         </div>
                     </div>
                 </div>
-            </section>
-
-            <!-- TRACKING -->
+                        <!-- TRACKING -->
             <section id="tracking" class="page">
                 <div class="card">
                     <h3 class="section-title">Tracking</h3>
                     <p class="section-subtitle">
-                        Visibilidad basada en estado y ubicación general. No simula movimiento en tiempo real.
+                        Visibility based on status and general location. Does not simulate real-time movement.
                     </p>
 
                     <div class="scenario-switch">
-                        <button class="btn btn-primary" onclick="setTrackingScenario('api')">Carrier con API</button>
-                        <button class="btn btn-secondary" onclick="setTrackingScenario('link')">Carrier con tracking
-                            link</button>
-                        <button class="btn btn-secondary" onclick="setTrackingScenario('fallback')">Sin API y sin
-                            link</button>
+                        <button class="btn btn-primary" onclick="setTrackingScenario('api')">Carrier with API</button>
+                        <button class="btn btn-secondary" onclick="setTrackingScenario('link')">Carrier with tracking link</button>
+                        <button class="btn btn-secondary" onclick="setTrackingScenario('fallback')">No API/Link Fallback</button>
                     </div>
 
                     <!-- API scenario -->
@@ -1034,13 +1028,13 @@
                                     <div class="point destination"></div>
 
                                     <div class="map-label label-origin">
-                                        <strong>Origen</strong><br />Houston, TX
+                                        <strong>Origin</strong><br />Houston, TX
                                     </div>
                                     <div class="map-label label-current">
-                                        <strong>Ubicación estimada</strong><br />Jackson, MS
+                                        <strong>Estimated Location</strong><br />Jackson, MS
                                     </div>
                                     <div class="map-label label-destination">
-                                        <strong>Destino</strong><br />Atlanta, GA
+                                        <strong>Destination</strong><br />Atlanta, GA
                                     </div>
                                 </div>
                             </div>
@@ -1049,8 +1043,7 @@
                                 <span class="badge badge-info">API tracking available</span>
                                 <div style="margin-top:14px;">
                                     <strong>Shipment SH-24081</strong>
-                                    <p class="muted" style="margin-top:6px;">Blue Route Freight · Última actualización
-                                        hace 38 min</p>
+                                    <p class="muted" style="margin-top:6px;">Blue Route Freight · Last updated 38 min ago</p>
                                 </div>
 
                                 <div class="timeline">
@@ -1086,11 +1079,11 @@
                             <div class="card" style="box-shadow:none;">
                                 <h3>Tracking link available</h3>
                                 <p>
-                                    Este carrier no expone tracking por API dentro del portal, pero sí provee
-                                    un enlace externo para consultar el estado del envío.
+                                    This carrier does not expose tracking via API inside the portal, but it does provide
+                                    an external link to check the shipment status.
                                 </p>
                                 <div class="actions">
-                                    <button class="btn btn-primary">Abrir tracking externo</button>
+                                    <button class="btn btn-primary">Open external tracking</button>
                                 </div>
                             </div>
                             <div class="card" style="box-shadow:none;">
@@ -1101,8 +1094,7 @@
                                     </div>
                                     <div class="summary-item"><span>Carrier</span><strong>Northlane Freight</strong>
                                     </div>
-                                    <div class="summary-item"><span>Status</span><strong>Tracking handled
-                                            externally</strong></div>
+                                    <div class="summary-item"><span>Status</span><strong>Tracking handled externally</strong></div>
                                 </div>
                             </div>
                         </div>
@@ -1114,9 +1106,9 @@
                             <div class="empty">
                                 <h3 style="margin-bottom:8px;">Tracking unavailable in portal</h3>
                                 <p style="max-width:680px; margin:0 auto;">
-                                    Este carrier no tiene tracking por API ni link externo disponible.
-                                    Aun así, el envío sigue gestionado por operaciones y el cliente puede ver
-                                    el último estado operativo conocido dentro del portal.
+                                    This carrier does not have tracking via API or an external link available.
+                                    Even so, the shipment is still managed by operations and the client can see
+                                    the last known operational status within the portal.
                                 </p>
 
                                 <div style="margin-top:18px;">
@@ -1124,12 +1116,11 @@
                                 </div>
 
                                 <div class="mini-note" style="margin-top:12px;">
-                                    Próxima actualización estimada por soporte/logística.
+                                    Next update estimated by support/logistics.
                                 </div>
 
                                 <div class="actions" style="justify-content:center;">
-                                    <button class="btn btn-secondary" onclick="goToPage('support')">Contactar
-                                        soporte</button>
+                                    <button class="btn btn-secondary" onclick="goToPage('support')">Contact support</button>
                                 </div>
                             </div>
                         </div>
@@ -1142,7 +1133,7 @@
                 <div class="card">
                     <h3 class="section-title">Invoices / Documents</h3>
                     <p class="section-subtitle">
-                        Área liviana para acceso a documentación relevante del cliente.
+                        Lightweight area for accessing relevant client documentation.
                     </p>
 
                     <div class="list">
@@ -1191,40 +1182,34 @@
                     <div class="card">
                         <h3 class="section-title">Help / Support</h3>
                         <p class="section-subtitle">
-                            Soporte contextual y punto de contacto cuando el tracking o la operación requiere
-                            asistencia.
+                            Contextual support and point of contact when tracking or operations require assistance.
                         </p>
 
                         <div class="form-grid" style="grid-template-columns:1fr;">
                             <div class="field">
-                                <label>Asunto</label>
-                                <input class="input" placeholder="Ej. Consulta sobre entrega / tracking / factura" />
+                                <label>Subject</label>
+                                <input class="input" placeholder="e.g., Inquiry about delivery / tracking / invoice" />
                             </div>
 
                             <div class="field">
-                                <label>Mensaje</label>
-                                <textarea class="textarea" placeholder="Describe tu consulta"></textarea>
+                                <label>Message</label>
+                                <textarea class="textarea" placeholder="Describe your inquiry"></textarea>
                             </div>
                         </div>
 
                         <div class="form-actions">
-                            <div class="hint">También se puede conectar con chat o ticketing en una siguiente iteración.
-                            </div>
-                            <button class="btn btn-primary">Enviar consulta</button>
+                            <div class="hint">Can also be connected with chat or ticketing in a future iteration.</div>
+                            <button class="btn btn-primary">Send inquiry</button>
                         </div>
                     </div>
 
                     <div class="card">
-                        <h3 style="margin-bottom:14px;">Información rápida</h3>
+                        <h3 style="margin-bottom:14px;">Quick Information</h3>
                         <div class="summary-list">
-                            <div class="summary-item"><span>Email
-                                    soporte</span><strong>support@contenderlogistics.com</strong></div>
-                            <div class="summary-item"><span>Horario</span><strong>Lun–Vie · 8:00 AM – 6:00 PM</strong>
-                            </div>
-                            <div class="summary-item"><span>Tiempo de respuesta</span><strong>Menos de 4 horas
-                                    hábiles</strong></div>
-                            <div class="summary-item"><span>Casos frecuentes</span><strong>Tracking, booking, invoices,
-                                    POD</strong></div>
+                            <div class="summary-item"><span>Support Email</span><strong>support@contenderlogistics.com</strong></div>
+                            <div class="summary-item"><span>Hours</span><strong>Mon–Fri · 8:00 AM – 6:00 PM</strong></div>
+                            <div class="summary-item"><span>Response time</span><strong>Less than 4 business hours</strong></div>
+                            <div class="summary-item"><span>Frequent cases</span><strong>Tracking, booking, invoices, POD</strong></div>
                         </div>
                     </div>
                 </div>
@@ -1307,12 +1292,12 @@
             document.getElementById('quotePrice').textContent = `$${quote.toLocaleString()}`;
 
             document.getElementById('quoteSummary').innerHTML = `
-        <div class="summary-item"><span>Origen</span><strong>${originCity}</strong></div>
-        <div class="summary-item"><span>Destino</span><strong>${destinationCity}</strong></div>
-        <div class="summary-item"><span>Carga</span><strong>${loadType}</strong></div>
-        <div class="summary-item"><span>Dimensiones</span><strong>${length} × ${width} × ${height} in</strong></div>
-        <div class="summary-item"><span>Peso</span><strong>${weight} lb</strong></div>
-        <div class="summary-item"><span>Fecha</span><strong>${shipDate}</strong></div>
+        <div class="summary-item"><span>Origin</span><strong>${originCity}</strong></div>
+        <div class="summary-item"><span>Destination</span><strong>${destinationCity}</strong></div>
+        <div class="summary-item"><span>Cargo</span><strong>${loadType}</strong></div>
+        <div class="summary-item"><span>Dimensions</span><strong>${length} × ${width} × ${height} in</strong></div>
+        <div class="summary-item"><span>Weight</span><strong>${weight} lb</strong></div>
+        <div class="summary-item"><span>Date</span><strong>${shipDate}</strong></div>
         <div class="summary-item"><span>Accessorials</span><strong>${checked.length ? checked.join(', ') : 'None'}</strong></div>
       `;
 
@@ -1331,7 +1316,7 @@
         }
 
         function createBooking() {
-            alert('Mockup: booking confirmado.\nSiguiente paso sugerido: abrir detalle del shipment y tracking.');
+            alert('Mockup: booking confirmed.\nSuggested next step: open shipment details and tracking.');
             goToPage('tracking');
         }
 
